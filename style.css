@@ -4,14 +4,20 @@ body {
 
 .etchGrid {
 
-    height: 4em;
-    width: 4em;
+    height: 100em;
+    width: 100%;
     background-color: green;
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-evenly;
+    justify-content: center;
     align-items: center;
     border: 2pt, solid, white;
-    gap: 4px;
 
+}
+.gridItem {
+    background-color: brown;
+    color: white;
+    height: 2%;
+    width: 2%;
+    border: 1pt, solid, white;
 }
