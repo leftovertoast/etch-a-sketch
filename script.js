@@ -2,6 +2,7 @@ const GRIDSIDE = 600;
 let squaresPerSide = 16;
 
 const sketchArea = document.querySelector("#etchContainer");
+const resolutionContainer = document.querySelector("#resolutionSliderContainer");
 
 sketchArea.style.width = sketchArea.style.height = `${GRIDSIDE}px`; 
 
@@ -9,7 +10,7 @@ function setBackgroundColor(){
     this.style.backgroundColor = "black"
 };
 
-
+//creates grid at whatever number is given to squaresPerSide variable
 function createGridCells() {
     const numOfSQuares = (squaresPerSide * squaresPerSide);
     const widthOrHeight = `${(GRIDSIDE / squaresPerSide)- 2}px`;
@@ -28,3 +29,23 @@ function createGridCells() {
 
 
 createGridCells();
+
+function createResolutionSlider() {
+   const resolutionSlider = document.createElement('input');
+   resolutionSlider.type = "range";
+   resolutionSlider.min = "1";
+   resolutionSlider.max = "100";
+   resolutionSlider.value = squaresPerSide;
+   resolutionSlider.classList.add("slider");
+   resolutionSlider.id = "myResolution";
+
+
+   resolutionSlider.addEventListener('input', function() {
+    console.log(this.value);
+   });
+
+   resolutionContainer.appendChild(resolutionSlider);
+
+};
+
+createResolutionSlider();

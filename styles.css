@@ -16,6 +16,26 @@ body {
     box-shadow: 10px 10px 10px rgb(88, 101, 166);
 }
 
+#resolutionSliderContainer {
+    width: 80% auto;
+    display: flex;
+    justify-content: center;
+    
+}
+
 .cell {
     border: 1px, solid, rgb(61, 61, 61);
 }
+
+#title{
+    color: coral;
+    text-align: center;
+    text-shadow: 0px 5px 5px rgb(193, 142, 124);
+}
+
+.slider {
+    flex: 1;
+    width: 100% auto;
+}
+
+
