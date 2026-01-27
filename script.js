@@ -1,3 +1,4 @@
+
 const GRIDSIDE = 600; 
 let squaresPerSide = 16;
 
@@ -5,6 +6,18 @@ const sketchArea = document.querySelector("#etchContainer");
 const resolutionContainer = document.querySelector("#resolutionSliderContainer");
 
 sketchArea.style.width = sketchArea.style.height = `${GRIDSIDE}px`; 
+
+//clear container: 
+function clearGrid(baseContainer) { 
+    const children = baseContainer.querySelectorAll('div');
+    if (children.length > 0) {
+        children.forEach((child) => {
+            baseContainer.removeChild(child);
+        });
+    };
+}; 
+
+
 
 function setBackgroundColor(){ 
     this.style.backgroundColor = "black"
@@ -27,7 +40,6 @@ function createGridCells() {
     };
 };
 
-
 createGridCells();
 
 function createResolutionSlider() {
@@ -41,11 +53,14 @@ function createResolutionSlider() {
 
 
    resolutionSlider.addEventListener('input', function() {
-    console.log(this.value);
+    squaresPerSide = this.value;
+    clearGrid(sketchArea);
+    createGridCells();
    });
 
    resolutionContainer.appendChild(resolutionSlider);
 
 };
+
 
 createResolutionSlider();
